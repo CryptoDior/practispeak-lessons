@@ -16,7 +16,7 @@ export default function MultipleChoiceExercise({ items, onComplete, onMistakes }
   const [submitted, setSubmitted] = useState(false);
 
   const handleSelect = (qIdx: number, oIdx: number) => {
-    if (submitted || answers[qIdx] !== undefined) return;
+    if (submitted) return;
     setAnswers((prev) => ({ ...prev, [qIdx]: oIdx }));
   };
 
@@ -75,7 +75,7 @@ export default function MultipleChoiceExercise({ items, onComplete, onMistakes }
               <button
                 key={oIdx}
                 onClick={() => handleSelect(qIdx, oIdx)}
-                disabled={submitted || answers[qIdx] !== undefined}
+                disabled={submitted}
                 className={`w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl border-2 text-sm font-semibold transition-all duration-150 ${optionCardStyle(qIdx, oIdx)}`}
               >
                 <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold flex-shrink-0 transition-all ${letterBadgeStyle(qIdx, oIdx)}`}>
